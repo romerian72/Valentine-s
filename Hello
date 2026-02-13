@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            background-color: #ffe5ec;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            transition: background-color 1s;
+            touch-action: manipulation; /* Prevents double-tap zoom delay */
+        }
+
+        h1 { color: #fb6f92; font-size: 2rem; text-shadow: 2px 2px white; text-align: center; z-index: 10; padding: 0 20px; }
+
+        .buttons { display: flex; gap: 20px; position: relative; width: 100%; justify-content: center; z-index: 10; height: 100px; }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            touch-action: none; /* Critical for mobile button jumping */
+        }
+
+        #yesBtn { background-color: #ff85a1; color: white; z-index: 11; }
+        #noBtn { background-color: #ffb3c1; color: white; position: absolute; transition: all 0.1s ease; }
+
+        #success { display: none; text-align: center; z-index: 10; animation: pop 0.8s ease; padding: 20px; }
+
+        .heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 2rem;
+            user-select: none;
+            z-index: 5;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        @keyframes pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <audio id="loveSong">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="main-content">
+        <div style="font-size: 60px; text-align: center;">💌</div>
+        <h1>Will you be my Valentine?</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">No</button>
+        </div>
+    </div>
+
+    <div id="success">
+        <h1>YAY! ❤️🌹✨</h1>
+        <p style="font-size: 1.3rem; color: #c9184a;">I knew you'd say yes!</p>
+        <div style="font-size: 80px;">💐💖🎶</div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            // We subtract a bit more margin for mobile screens
+            const padding = 50;
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = Math.max(padding, x) + 'px';
+            noBtn.style.top = Math.max(padding, y) + 'px';
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        function celebrate() {
+            // Audio requires a user click to play on mobile
+            const song = document.getElementById('loveSong');
+            song.play().catch(e => console.log("Audio play blocked until interaction"));
+            
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            document.body.style.backgroundColor = "#ffc2d1";
+            
+            setInterval(createHeart, 150);
+        }
+    </script>
+</body>
+</html>
